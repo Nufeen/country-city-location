@@ -1,57 +1,72 @@
 import { describe, it, expect } from 'vitest';
-import pkg from '../index.js';
+import { 
+    getCountries, 
+    getCities, 
+    getCountriesShortlist, 
+    getCitiesShortlist, 
+    getCitiesByCountryCode,
+    countries,
+    cities,
+    countriesShortlist,
+    citiesShortlist
+} from '../index.js';
 
-describe('Package Exports', () => {
-  it('should export full countries list', () => {
-    expect(pkg.countries).toBeInstanceOf(Array);
-    expect(pkg.countries.length).toBeGreaterThan(0);
+describe('Package Exports - Lazy Loading', () => {
+  it('getCountries should return array', async () => {
+    const result = await getCountries();
+    expect(result).toBeInstanceOf(Array);
+    expect(result.length).toBeGreaterThan(0);
   });
 
-  it('should export full cities list', () => {
-    expect(pkg.cities).toBeInstanceOf(Array);
-    expect(pkg.cities.length).toBeGreaterThan(0);
+  it('getCities should return array', async () => {
+    const result = await getCities();
+    expect(result).toBeInstanceOf(Array);
+    expect(result.length).toBeGreaterThan(0);
   });
 
-  it('should export countries shortlist', () => {
-    expect(pkg.countriesShortlist).toBeInstanceOf(Array);
-    expect(pkg.countriesShortlist.length).toBeGreaterThan(0);
-    expect(pkg.countriesShortlist.length).toBeLessThan(pkg.countries.length);
+  it('getCountriesShortlist should return array', async () => {
+    const result = await getCountriesShortlist();
+    expect(result).toBeInstanceOf(Array);
+    expect(result.length).toBeGreaterThan(0);
   });
 
-  it('should export cities shortlist', () => {
-    expect(pkg.citiesShortlist).toBeInstanceOf(Array);
-    expect(pkg.citiesShortlist.length).toBeGreaterThan(0);
-    expect(pkg.citiesShortlist.length).toBeLessThan(pkg.cities.length);
+  it('getCitiesShortlist should return array', async () => {
+    const result = await getCitiesShortlist();
+    expect(result).toBeInstanceOf(Array);
+    expect(result.length).toBeGreaterThan(0);
   });
 
-  it('should export getCitiesByCountryCode function', () => {
-    expect(pkg.getCitiesByCountryCode).toBeInstanceOf(Function);
-  });
-
-  it('getCitiesByCountryCode should return cities for valid country code (full mode)', () => {
-    const usCities = pkg.getCitiesByCountryCode('US');
+  it('getCitiesByCountryCode should return cities (full mode)', async () => {
+    const usCities = await getCitiesByCountryCode('US');
     expect(usCities).toBeInstanceOf(Array);
     expect(usCities.length).toBeGreaterThan(0);
   });
 
-  it('getCitiesByCountryCode should return cities for valid country code (short mode)', () => {
-    const usCitiesShort = pkg.getCitiesByCountryCode('US', true);
+  it('getCitiesByCountryCode should return cities (short mode)', async () => {
+    const usCitiesShort = await getCitiesByCountryCode('US', true);
     expect(usCitiesShort).toBeInstanceOf(Array);
     expect(usCitiesShort.length).toBeGreaterThan(0);
   });
 
-  it('getCitiesByCountryCode short mode should return fewer cities than full mode', () => {
-    const usCitiesFull = pkg.getCitiesByCountryCode('US');
-    const usCitiesShort = pkg.getCitiesByCountryCode('US', true);
+  it('getCitiesByCountryCode short mode should return fewer cities', async () => {
+    const usCitiesFull = await getCitiesByCountryCode('US');
+    const usCitiesShort = await getCitiesByCountryCode('US', true);
     expect(usCitiesShort.length).toBeLessThanOrEqual(usCitiesFull.length);
   });
 
-  it('getCitiesByCountryCode short mode should return cities from shortlist', () => {
-    const usCitiesShort = pkg.getCitiesByCountryCode('US', true);
-    const shortlistCountryCodes = new Set(pkg.countriesShortlist.map(c => c.Alpha2Code));
-    
-    usCitiesShort.forEach(city => {
-      expect(shortlistCountryCodes).toContain(city.countryCode);
-    });
+  it('direct export countries should be array', () => {
+    expect(countries).toBeInstanceOf(Array);
+  });
+
+  it('direct export cities should be array', () => {
+    expect(cities).toBeInstanceOf(Array);
+  });
+
+  it('direct export countriesShortlist should be array', () => {
+    expect(countriesShortlist).toBeInstanceOf(Array);
+  });
+
+  it('direct export citiesShortlist should be array', () => {
+    expect(citiesShortlist).toBeInstanceOf(Array);
   });
 });

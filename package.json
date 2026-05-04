@@ -1,6 +1,7 @@
 {
   "name": "country-city-location",
   "version": "1.0.13",
+  "type": "module",
   "description": "A very usefull package for getting country name, country code, longitude, latitude. Get all cities of a country by country code.",
   "main": "index.js",
   "exports": {
